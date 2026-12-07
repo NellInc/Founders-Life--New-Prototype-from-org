@@ -126,6 +126,7 @@ screen character_intro():
         for i in character_list:
             button:
                 xysize (308, 308)
+                alt _("Meet [i!c]")
 
                 idle_background Circle(radius=154, colour="#559fdd", internal_circle="#ffffff", internal_radius=138)
                 hover_background Circle(radius=154, colour=Color("559fdd").tint(0.5), internal_circle="#ffffff", internal_radius=138)
@@ -153,6 +154,7 @@ screen character_intro_highlighted(highlight=""):
         for i in character_list:
             button:
                 xysize (308, 308)
+                alt _("Meet [i!c]")
 
                 idle_background Circle(radius=154, colour="#559fdd", internal_circle="#ffffff", internal_radius=138)
                 hover_background Circle(radius=154, colour=Color("559fdd").tint(0.5), internal_circle="#ffffff", internal_radius=138)
@@ -184,6 +186,7 @@ screen choose_portrait():
             for i in character_list[0:4]:
                 button:
                     xysize (308, 308)
+                    alt _("Select portrait [i]")
 
                     idle_background Circle(radius=154, colour="#559fdd", internal_circle="#ffffff", internal_radius=138)
                     hover_background Circle(radius=154, colour=Color("559fdd").tint(0.5), internal_circle="#ffffff", internal_radius=138)
@@ -199,6 +202,7 @@ screen choose_portrait():
             for i in character_list[4:]:
                 button:
                     xysize (308, 308)
+                    alt _("Select portrait [i]")
 
                     idle_background Circle(radius=154, colour="#559fdd", internal_circle="#ffffff", internal_radius=138)
                     hover_background Circle(radius=154, colour=Color("559fdd").tint(0.5), internal_circle="#ffffff", internal_radius=138)

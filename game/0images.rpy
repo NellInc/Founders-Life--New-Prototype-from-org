@@ -21,11 +21,12 @@ image splash lilac = "images/splash/lilac.png"
 
 image side nell normal = "images/contacts/nell.png"
 image side dominique = "images/contacts/dominique.png"
-image side none = "images/contacts/none.png"
+image side none = Null()
 image side skylar = "images/contacts/skylar.png"
 image side takashi = "images/contacts/takashi.png"
 image side roger = "images/contacts/roger.png"
 
+image layer = "images/splash/layer.png"
 image the end = "images/splash/the_end.jpg"
 
 #image side eileen = "images/contacts/eileen.png"

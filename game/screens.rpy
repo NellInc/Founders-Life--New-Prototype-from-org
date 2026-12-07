@@ -194,6 +194,7 @@ screen choice(items):
 
         if i.caption == "$_YES":
             imagebutton:
+                alt _("Yes")
                 idle "gui/choice/like_idle.png"
                 hover "gui/choice/like_hover.png"
 
@@ -205,6 +206,7 @@ screen choice(items):
 
         elif i.caption == "$_NO":
             imagebutton:
+                alt _("No")
                 idle "gui/choice/dislike_idle.png"
                 hover "gui/choice/dislike_hover.png"
 
@@ -265,6 +267,7 @@ screen quick_menu():
             spacing 15
 
             imagebutton:
+                alt _("Back")
                 idle "gui/back_idle.png"
                 hover "gui/back_hover.png"
                 insensitive "gui/back_insensitive.png"
@@ -272,6 +275,7 @@ screen quick_menu():
 
                 at set_size(50, 50)
             imagebutton:
+                alt _("Skip")
                 idle "gui/skip_idle.png"
                 hover "gui/skip_hover.png"
                 insensitive "gui/skip_insensitive.png"
@@ -281,12 +285,14 @@ screen quick_menu():
 
             if config.developer:
                 imagebutton:
+                    alt _("Save")
                     idle "gui/save_idle.png"
                     hover "gui/save_hover.png"
                     action ShowMenu('save')
 
                     at set_size(50, 50)
             imagebutton:
+                alt _("Preferences")
                 idle "gui/settings_idle.png"
                 hover "gui/settings_hover.png"
                 action ShowMenu('preferences')
@@ -346,17 +352,17 @@ screen navigation():
                     text_xmaximum 200
                     text_line_leading -22
 
-            if not persistent.room_id:
+            if persistent.room_id:
                 null height 8
                 textbutton _("Exit Classroom") action ShowMenu("exit_room"):
                     if renpy.mobile:
                         text_xmaximum 200
                         text_line_leading -22
-                null height 10
-                textbutton _("Delete Classroom") action ShowMenu("delete_room"):
-                    if renpy.mobile:
-                        text_xmaximum 200
-                        text_line_leading -22
+            null height 10
+            textbutton _("Delete Classroom") action ShowMenu("delete_room"):
+                if renpy.mobile:
+                    text_xmaximum 200
+                    text_line_leading -22
 
         if _in_replay:
 
@@ -374,8 +380,7 @@ screen navigation():
 
         if renpy.variant("pc"):
 
-            ## Help isn't necessary or relevant to mobile devices.
-            # textbutton _("Help") action ShowMenu("help")
+            textbutton _("Help") action ShowMenu("help")
 
             ## The quit button is banned on iOS and unnecessary on Android.
             textbutton _("Quit") action Quit(confirm=not main_menu)
@@ -410,6 +415,7 @@ screen main_menu():
     add "gui/mainmenu/bg.png"
 
     imagebutton:
+        alt _("Play")
         idle "gui/mainmenu/play_idle.png"
         hover "gui/mainmenu/play_hover.png"
 
@@ -431,6 +437,7 @@ screen main_menu():
             yalign 1.0
 
     imagebutton:
+        alt _("Preferences")
         idle "gui/mainmenu/settings_idle.png"
         hover "gui/mainmenu/settings_hover.png"
 
@@ -440,6 +447,7 @@ screen main_menu():
         yalign 0.025
 
     imagebutton:
+        alt _("Local Leaderboard")
         idle "gui/mainmenu/roadmap_idle.png"
         hover "gui/mainmenu/roadmap_hover.png"
 
@@ -449,6 +457,7 @@ screen main_menu():
         yalign 0.025
 
     imagebutton:
+        alt _("Quit")
         idle "gui/mainmenu/quit_idle.png"
         hover "gui/mainmenu/quit_hover.png"
 
@@ -458,6 +467,7 @@ screen main_menu():
         yalign 0.925
 
     imagebutton:
+        alt _("Founderpedia")
         idle "gui/mainmenu/trophy_idle.png"
         hover "gui/mainmenu/trophy_hover.png"
 
@@ -847,10 +857,10 @@ screen preferences():
 
                 if config_fl["enable_hints"]:
                     vbox:
-                        style_prefix "check"
+                        style_prefix "radio"
                         label _("Show Choice Effects")
-                        textbutton _("Yes") action SetField(persistent, "give_hints", True)
-                        textbutton _("No") action SetField(persistent, "give_hints", False)
+                        textbutton _("Yes") action SetField(persistent, "give_hints", True) selected persistent.give_hints
+                        textbutton _("No") action SetField(persistent, "give_hints", False) selected not persistent.give_hints
 
                 ## Additional vboxes of type "radio_pref" or "check_pref" can be
                 ## added here, to add additional creator-defined preferences.
@@ -1527,6 +1537,7 @@ screen quick_menu():
             spacing 30
 
             imagebutton:
+                alt _("Back")
                 idle "gui/back_idle.png"
                 hover "gui/back_hover.png"
                 insensitive "gui/back_insensitive.png"
@@ -1534,6 +1545,7 @@ screen quick_menu():
 
                 at set_size(50, 50)
             imagebutton:
+                alt _("Skip")
                 idle "gui/skip_idle.png"
                 hover "gui/skip_hover.png"
                 insensitive "gui/skip_insensitive.png"
@@ -1543,12 +1555,14 @@ screen quick_menu():
 
             if config.developer:
                 imagebutton:
+                    alt _("Save")
                     idle "gui/save_idle.png"
                     hover "gui/save_hover.png"
                     action ShowMenu('save')
 
                     at set_size(50, 50)
             imagebutton:
+                alt _("Preferences")
                 idle "gui/settings_idle.png"
                 hover "gui/settings_hover.png"
                 action ShowMenu('preferences')
@@ -1602,74 +1616,75 @@ screen credits(_hide=False):
         xalign 0.5
         ypos 500
         
-        text "Dedicated to Patrick de Zeeuw (1968-2022)" color "#559fdd" bold True xalign 0.5
+        text "Dedicated to Patrick de Zeeuw (1968-2022)" color "#1b5fa7" bold True xalign 0.5
 
         null height 240
 
-        text "Proudly Presented by" color "#559fdd" bold True xalign 0.5
-        text "Studio Phanteke" color "#d88db7" xalign 0.5
+        text "Proudly Presented by" color "#1b5fa7" bold True xalign 0.5
+        text "Studio Phanteke" color "#8c2d63" xalign 0.5
 
         null height 240
 
-        text "Concept and Director" color "#559fdd" bold True xalign 0.5
-        text "Eleanor \"Nell\" Watson" color "#d88db7" xalign 0.5
-        text "{a=https://www.nellwatson.com/}https://www.nellwatson.com{/a}" xalign 0.5
+        text "Concept and Director" color "#1b5fa7" bold True xalign 0.5
+        text "Eleanor \"Nell\" Watson" color "#8c2d63" xalign 0.5
+        text "{a=https://www.nellwatson.com/}https://www.nellwatson.com{/a}" color "#1b5fa7" xalign 0.5
 
         null height 60
 
-        text "Producer" color "#559fdd" bold True xalign 0.5
-        text "Sean Taylor" color "#d88db7" xalign 0.5
-        text "{a=https://www.seantaylor.work/}https://www.seantaylor.work{/a}" xalign 0.5
+        text "Producer" color "#1b5fa7" bold True xalign 0.5
+        text "Sean Taylor" color "#8c2d63" xalign 0.5
+        text "{a=https://www.seantaylor.work/}https://www.seantaylor.work{/a}" color "#1b5fa7" xalign 0.5
 
         null height 60
 
-        text "Lead Development Engineer" color "#559fdd" bold True xalign 0.5
-        text "Dipesh Aggarwal" color "#d88db7" xalign 0.5
-        text "{a=https://dipeshaggarwal.com/}https://dipeshaggarwal.com{/a}" xalign 0.5
+        text "Lead Development Engineer" color "#1b5fa7" bold True xalign 0.5
+        text "Dipesh Aggarwal" color "#8c2d63" xalign 0.5
+        text "{a=https://dipeshaggarwal.com/}https://dipeshaggarwal.com{/a}" color "#1b5fa7" xalign 0.5
 
         null height 60
 
-        text "Lead Story Content Author" color "#559fdd" bold True xalign 0.5
-        text "Cara Hillstock" color "#d88db7" xalign 0.5
-        text "{a=https://www.seantaylor.work/}https://www.patreon.com/Cheratomo{/a}" xalign 0.5
+        text "Lead Story Content Author" color "#1b5fa7" bold True xalign 0.5
+        text "Cara Hillstock" color "#8c2d63" xalign 0.5
+        text "{a=https://www.patreon.com/Cheratomo}https://www.patreon.com/Cheratomo{/a}" color "#1b5fa7" xalign 0.5
 
         null height 60
 
-        text "Illustrator" color "#559fdd" bold True xalign 0.5
-        text "Livio Perissin" color "#d88db7" xalign 0.5
-        text "{a=https://www.livioperissin.com.ar/}https://www.livioperissin.com.ar{/a}" xalign 0.5
+        text "Illustrator" color "#1b5fa7" bold True xalign 0.5
+        text "Livio Perissin" color "#8c2d63" xalign 0.5
+        text "{a=https://www.livioperissin.com.ar/}https://www.livioperissin.com.ar{/a}" color "#1b5fa7" xalign 0.5
 
         null height 60
 
-        text "UI Design" color "#559fdd" bold True xalign 0.5
-        text "Luna Chai" color "#d88db7" xalign 0.5
-        text "{a=https://www.lunachai.com/}https://www.lunachai.com{/a}" xalign 0.5
+        text "UI Design" color "#1b5fa7" bold True xalign 0.5
+        text "Luna Chai" color "#8c2d63" xalign 0.5
+        text "{a=https://www.lunachai.com/}https://www.lunachai.com{/a}" color "#1b5fa7" xalign 0.5
 
         null height 60
 
-        text "Music" color "#559fdd" bold True xalign 0.5
-        text "Kevin MacLeod" color "#d88db7" xalign 0.5
-        text "(Provided under CC-NC-3)" color "#d88db7" xalign 0.5
-        text "{a=https://www.incompetech.com/}https://www.incompetech.com{/a}" xalign 0.5
+        text "Music" color "#1b5fa7" bold True xalign 0.5
+        text "Kevin MacLeod" color "#8c2d63" xalign 0.5
+        text "(Provided under CC-NC-3)" color "#8c2d63" xalign 0.5
+        text "{a=https://www.incompetech.com/}https://www.incompetech.com{/a}" color "#1b5fa7" xalign 0.5
 
         null height 60
 
-        text "Sounds" color "#559fdd" bold True xalign 0.5
-        text "Denki Soundbank" color "#d88db7" xalign 0.5
-        text "{a=https://www.denki.co.uk/}https://www.denki.co.uk{/a}" xalign 0.5
+        text "Sounds" color "#1b5fa7" bold True xalign 0.5
+        text "Denki Soundbank" color "#8c2d63" xalign 0.5
+        text "{a=https://www.denki.co.uk/}https://www.denki.co.uk{/a}" color "#1b5fa7" xalign 0.5
 
         null height 60
 
-        text "Typeface" color "#559fdd" bold True xalign 0.5
-        text "Dyslexie Font" color "#d88db7" xalign 0.5
-        text "{a=https://www.dyslexiefont.com/}https://www.dyslexiefont.com{/a}" xalign 0.5
+        text "Typeface" color "#1b5fa7" bold True xalign 0.5
+        text "Dyslexie Font" color "#8c2d63" xalign 0.5
+        text "{a=https://www.dyslexiefont.com/}https://www.dyslexiefont.com{/a}" color "#1b5fa7" xalign 0.5
 
         null height 470
-        text "Thank you for playing!" size 75 color "#d88db7" xalign 0.5
+        text "Thank you for playing!" size 75 color "#8c2d63" xalign 0.5
 
     add "layer"
 
     textbutton _("X"):
+        alt _("Close Credits")
         style "fl_button"
         xsize 100
 

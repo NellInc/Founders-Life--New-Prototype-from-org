@@ -55,6 +55,7 @@ screen fl_window(name, title, colour="#559fdd", width=600, height=400, _bar_heig
             if cross and not show_button:
                 button:
                     xysize _bar_height, _bar_height
+                    alt _("Close dialog")
 
                     idle_background Solid(colour)
                     hover_background Solid(tinted)

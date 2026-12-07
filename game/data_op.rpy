@@ -1,54 +1,47 @@
 init -100 python:
+    import collections.abc
     import json
 
     def decode(d):
         """
-        This function decodes JSON data to proper Python Data. If required, it can be later expanded to serialise objects using custom fields and functions.
+        Decodes JSON data to Python native types (compatible with Ren'Py 8 / Python 3
+        and both builtin dict/list and Ren'Py revertable containers).
         """
 
         def correct(j):
-            """
-            Function for converting variables to their Python equivalent.
-            """
-
-            if isinstance(j, unicode):
-                if j == u"True":
-                    j = True
-                elif j == u"False":
-                    j = False
-                elif j == u"None":
-                    j = None
-                elif j.isdigit():
-                    j = int(j)
+            if isinstance(j, str):
+                if j == "True":
+                    return True
+                elif j == "False":
+                    return False
+                elif j == "None":
+                    return None
+                elif j.isdigit() or (j.startswith("-") and j[1:].isdigit()):
+                    return int(j)
                 else:
                     try:
-                        j = float(j)
+                        return float(j)
                     except ValueError:
-                        pass
+                        return j
             return j
 
-        # In case the JSON data is enclosed in a list,
-        # loop over it to extract the dict.
-        if isinstance(d, _list):
-            for e in d:
-                decode(e)
-            return d
-
-        if isinstance(d, _dict):
-            for i, k in d.items():
-
-                if isinstance(k, _dict):
-                    decode(k)
-
-                elif isinstance(k, _list):
-                    for ind, ele in enumerate(k):
-                        k[ind] = correct(ele)
-                    d[i] = k
-                    
+        if isinstance(d, collections.abc.MutableSequence):
+            for idx, elem in enumerate(d):
+                if isinstance(elem, (collections.abc.MutableMapping, collections.abc.MutableSequence)):
+                    decode(elem)
                 else:
-                    d[i] = correct(k)
-
+                    d[idx] = correct(elem)
             return d
+
+        if isinstance(d, collections.abc.MutableMapping):
+            for key, val in list(d.items()):
+                if isinstance(val, (collections.abc.MutableMapping, collections.abc.MutableSequence)):
+                    decode(val)
+                else:
+                    d[key] = correct(val)
+            return d
+
+        return correct(d)
 
     def load(filepath, filename):
         try:

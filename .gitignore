@@ -6,6 +6,10 @@
 *.save
 *.log
 *persistent
+.DS_Store
+**/.DS_Store
+__pycache__/
+*.py[cod]
 backlog.json
 errors.txt
 traceback.txt

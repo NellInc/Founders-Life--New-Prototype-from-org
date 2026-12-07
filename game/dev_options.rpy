@@ -63,7 +63,7 @@ screen image_data_screen():
         vbox:
             spacing 20
 
-            for path, details in data.iteritems():
+            for path, details in data.items():
                 button:
                     background Frame("gui/frame.png", gui.frame_borders, tile=gui.frame_tile)
                     xsize 940
@@ -75,7 +75,7 @@ screen image_data_screen():
                         spacing 5
 
                         text "Path: [path]"
-                        for line, value in details.iteritems():
+                        for line, value in details.items():
                             text "[line]: [value]"
 
     textbutton _("Save"):
