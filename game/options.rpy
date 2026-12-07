@@ -190,6 +190,8 @@ init python:
 
     build.classify('**~', None)
     build.classify('**.bak', None)
+    build.classify('**/.DS_Store', None)
+    build.classify('tests/**', None)
     build.classify('*.txt', None)
     build.classify('**.rpy', None)
     build.classify('CHANGELOG', None)
@@ -202,6 +204,7 @@ init python:
     build.classify('game/tl/**/**.**', None)
     build.classify('game/images/icon/**.**', None)
     build.classify('game/dev_options.rpy', None)
+    build.classify('game/dev_options.rpyc', None)
     build.classify('**/_original/**.**', None)
 
     build.archive("scripts", "all")
@@ -212,7 +215,8 @@ init python:
     build.classify('**/**.png', 'images')
     build.classify('**/**.jpg', 'images')
     build.classify('**/**.jpeg', 'images')
-    build.classify('**/**.rpy', 'scripts')
+    build.classify('**/**.rpyc', 'scripts')
+    build.classify('game/data/**.json', 'scripts')
     build.classify('**/**.mp3', 'music')
     build.classify('**/**.ogg', 'music')
     build.classify('**/**.wav', 'music')

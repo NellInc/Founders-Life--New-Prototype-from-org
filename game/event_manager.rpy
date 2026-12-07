@@ -21,7 +21,7 @@ init python:
             self._no_description = no_description
             self.play_on = play_on
             self.play_after = play_after
-            self.bg = bg
+            self.bg = bg.strip() if isinstance(bg, str) else bg
             self.version = version
             self.repeatable = repeatable
 

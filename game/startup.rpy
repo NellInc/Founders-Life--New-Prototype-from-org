@@ -135,6 +135,7 @@ screen sprint_review(bg):
 
     if persistent.trophy_shelf.show_trophy_icon:
         imagebutton:
+            alt _("Open Founderpedia")
             idle circular_buttons(80, "#ffffff", "gui/achievements/achievement.png")
             hover circular_buttons(80, "#dfdfdf", "gui/achievements/achievement.png")
 

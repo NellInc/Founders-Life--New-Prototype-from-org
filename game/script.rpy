@@ -228,12 +228,10 @@ label checkpoint:
         if persistent.trophy_shelf.show_trophy_icon:
             $ persistent.trophy_shelf.unseen = False
 
-        while total_founder_score > FOUNDER_INDEX[founder_level][1]:
+        $ _max_fl = max(FOUNDER_INDEX)
+        while founder_level < _max_fl and total_founder_score > FOUNDER_INDEX[founder_level][1]:
             $ founder_level += 1
             $ level_up = True
-
-            if founder_level > 10:
-                $ founder_level = 10
 
         $ renpy.save("custom")
         play week_sound "sfx/fx004.wav"
@@ -295,7 +293,7 @@ label checkpoint:
     if energy > 0 and morale > 0:
         $ turn_no += 1
         $ total_days = ((current_chapter-1) * CHAPTER_DAY_COUNT) + turn_no
-        $ current_bg = "bg " + BACKGROUNDS[founder_level - 1]
+        $ current_bg = "bg " + BACKGROUNDS[min(max(founder_level - 1, 0), len(BACKGROUNDS) - 1)]
 
         #scene expression current_bg with dissolve
 

@@ -8,7 +8,18 @@ define EPISODE_NAMES = [
     "Nose to the Grindstone",
     "Go Big or Go Home"
     ]
-define BACKGROUNDS = ["bedroom", "cubicle", "desk", "meeting", "stickies"]
+define BACKGROUNDS = [
+    "bedroom",
+    "cubicle",
+    "desk",
+    "meeting",
+    "stickies",
+    "upgrade office",
+    "major office",
+    "googleplex",
+    "boardroom",
+    "spaceship"
+]
 define CHAPTER_DAY_COUNT = 28
 
 default CURRENCY = "$"

@@ -17,8 +17,8 @@ init python:
             if month not in self.store:
                 self.store[month] = []
                 
-            self.store[month].append(amount-self._last_calc_total)
-            _last_calc_total = amount
+            self.store[month].append(amount - self._last_calc_total)
+            self._last_calc_total = amount
 
         def get_monthly_earning(self, month=None):
             if not month:

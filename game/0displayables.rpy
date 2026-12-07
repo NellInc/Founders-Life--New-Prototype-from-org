@@ -48,6 +48,7 @@ init python:
 
             self.last_value = current
             v = int(v)
+            bar_alt = "{}: {} of 100".format("Mindfulness" if self.var == "morale" else self.var.capitalize(), v)
 
             if self.delta or current <= 10:
                 if not self.sound_played and current <= 10:
@@ -57,21 +58,21 @@ init python:
                 if config.developer:
                     return Fixed(
                             At(
-                                Bar(value=v, range=100, left_bar=Solid(d), right_bar=Color(d).shade(0.75), **self.properties), flash),
+                                Bar(value=v, range=100, left_bar=Solid(d), right_bar=Color(d).shade(0.75), alt=bar_alt, **self.properties), flash),
                                 Text("{:,}/{:,}".format(v, 100), color="#ffffff", size=28, xalign=0.18),
                             xfit=True, yfit=True)
                 else:
-                    return At(Bar(value=v, range=100, left_bar=Solid(d), right_bar=Color(d).shade(0.75), **self.properties), flash)
+                    return At(Bar(value=v, range=100, left_bar=Solid(d), right_bar=Color(d).shade(0.75), alt=bar_alt, **self.properties), flash)
             else:
                 self.sound_played = False
 
                 if config.developer:
                     return Fixed(
-                            bar_overlay(value=v, base=self.base, inc=self.inc, dec=self.dec, properties=self.properties, change=change),
+                            bar_overlay(value=v, base=self.base, inc=self.inc, dec=self.dec, properties=self.properties, change=change, alt=bar_alt),
                             Text("{:,}/{:,}".format(v, 100), color="#ffffff", size=28, xalign=0.18),
                             xfit=True, yfit=True)
                 else:
-                    return bar_overlay(value=v, base=self.base, inc=self.inc, dec=self.dec, properties=self.properties, change=change)
+                    return bar_overlay(value=v, base=self.base, inc=self.inc, dec=self.dec, properties=self.properties, change=change, alt=bar_alt)
 
     class ReviewB():
 
@@ -133,7 +134,8 @@ init python:
 
         def force_update(self):
             if self.show_achivement_popup:
-                self.founder_level += 1
+                if self.founder_level < max(FOUNDER_INDEX):
+                    self.founder_level += 1
                 self.check_ach()
                 self.show_achivement_popup = False
 
@@ -168,7 +170,8 @@ init python:
                 renpy.sound.play("sfx/fx010.wav", channel="bar_sound", loop=True)
 
             # If the bar is full, check to see if we can update the bar to a new one
-            if self.bar_value >= self.bar_range:
+            max_level = max(FOUNDER_INDEX)
+            if self.bar_value >= self.bar_range and self.founder_level < max_level:
                 self.updated_fl = True
                 self.founder_level += 1
                 self.bar_range = FOUNDER_INDEX[self.founder_level][1]
@@ -208,9 +211,9 @@ init python:
     def dynamic_review(st, at, d, limit):
         return d(st, limit), 0.05
 
-    def bar_overlay(value, base, inc, dec, properties, change=0):
+    def bar_overlay(value, base, inc, dec, properties, change=0, alt=None):
         if not change or not persistent.give_hints:
-            return Bar(value=value, range=100, left_bar=Solid(base), right_bar=Color(base).shade(0.75), **properties)
+            return Bar(value=value, range=100, left_bar=Solid(base), right_bar=Color(base).shade(0.75), alt=alt, **properties)
 
         if change > 0:
             value_2 = value + change
@@ -221,7 +224,7 @@ init python:
             x_pos = int(((value) / 100.0 ) * properties["xysize"][0])
 
             box = At(Solid(Color(inc).shade(0.75), xsize=x_size, ysize=properties["xysize"][1], xpos=x_pos), flash_fast)
-            bar = Bar(value=value, range=100, left_bar=Solid(base), right_bar=Color(base).shade(0.75), **properties)
+            bar = Bar(value=value, range=100, left_bar=Solid(base), right_bar=Color(base).shade(0.75), alt=alt, **properties)
 
         else:
             x_size = int((change * 0.01) * properties["xysize"][0]) * -1
@@ -231,7 +234,7 @@ init python:
                 value_2 = 0
             x_pos = int(((value_2) / 100.0 ) * properties["xysize"][0])
 
-            bar = Bar(value=value, range=100, left_bar=Solid(base), right_bar=Color(base).shade(0.75), **properties)
+            bar = Bar(value=value, range=100, left_bar=Solid(base), right_bar=Color(base).shade(0.75), alt=alt, **properties)
             box = At(Solid(Color(dec).shade(0.75), xsize=x_size, ysize=properties["xysize"][1], xpos=x_pos), flash_fast)
 
         return Fixed(bar, box, xfit=True, yfit=True)

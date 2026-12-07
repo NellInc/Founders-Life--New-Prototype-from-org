@@ -128,6 +128,7 @@ screen achievement_screen(shelf):
     text "FOUNDERPEDIA" color "#000000" size 80 bold True xalign 0.5 yalign 0.06
     button:
         xysize (90, 90)
+        alt _("Close Founderpedia")
 
         idle_background Solid("#559fdd")
         hover_background Solid(Color("#559fdd").tint(0.5))
@@ -144,7 +145,7 @@ screen achievement_screen(shelf):
         use say("Nell", "Welcome to Founderpedia, where you'll find some of the best startup lessons and resources.", "side nell normal")
 
         $ row = 2
-        $ column = shelf.limit / 2
+        $ column = shelf.limit // 2
 
         vpgrid:
             rows row
@@ -159,6 +160,7 @@ screen achievement_screen(shelf):
             for ach in shelf.store:
                 button:
                     xysize (376, 189)
+                    alt ach.title
 
                     idle_background Solid(ach.colour)
                     hover_background Solid( Color(ach.colour).tint(0.5) )
@@ -174,6 +176,7 @@ screen achievement_screen(shelf):
     elif page == 2:
         button:
             xysize (90, 90)
+            alt _("Back to Founderpedia")
 
             idle_background Solid("#559fdd")
             hover_background Solid(Color("#559fdd").tint(0.5))
@@ -225,6 +228,7 @@ screen leaderboard_screen():
     text "LOCAL LEADERBOARD" color "#000000" bold True size 80 xalign 0.5 yalign 0.06
     button:
         xysize (90, 90)
+        alt _("Close Leaderboard")
 
         idle_background Solid("#559fdd")
         hover_background Solid(Color("#559fdd").tint(0.5))
@@ -232,7 +236,7 @@ screen leaderboard_screen():
 
         text "X" font "fonts/Dyslexie_Regular_159164.ttf" size 60 color "#ffffff" yalign 0.5 xalign 0.52
 
-        action Hide("achievement_screen")
+        action Return()
 
         xalign 0.99
         yalign 0.01
@@ -250,12 +254,12 @@ screen leaderboard_screen():
 
             fixed:
                 xysize (250, 50)
-                text "Room" color "#559fdd" bold True
-            text "Date" color "#559fdd" bold True
-            text "Founder Name" color "#559fdd" bold True
-            text "Days" color "#559fdd" bold True
-            text "Score" color "#559fdd" bold True
-            text "Delete" color "#559fdd" bold True
+                text "Room" color "#1b5fa7" bold True
+            text "Date" color "#1b5fa7" bold True
+            text "Founder Name" color "#1b5fa7" bold True
+            text "Days" color "#1b5fa7" bold True
+            text "Score" color "#1b5fa7" bold True
+            text "Delete" color "#1b5fa7" bold True
 
             for index, i in enumerate(persistent.game_data):
                 for j in persistent.game_data[i]:
@@ -269,6 +273,7 @@ screen leaderboard_screen():
                 button:
                     xsize 250
                     ysize 50
+                    alt _("Delete score entry")
                     if index % 2 == 0:
                         idle_background Solid("#d3d3d3")
                     else:
@@ -282,6 +287,7 @@ screen leaderboard_screen():
     button:
         xysize (200, 1080)
         xalign 0.0
+        alt _("Return")
 
         idle_background Solid("#559fdd", xysize=(200, 1080))
         hover_background Solid("#88bbe7", xysize=(200, 1080))
@@ -293,6 +299,7 @@ screen leaderboard_screen():
     button:
         xysize (200, 1080)
         xalign 1.0
+        alt _("Open Founderpedia")
 
         idle_background Solid("#559fdd", xysize=(200, 1080))
         hover_background Solid("#88bbe7", xysize=(200, 1080))

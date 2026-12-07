@@ -78,7 +78,7 @@ screen feedback_form_screen():
 
                             text i size 40 bold True color "#000000" xalign 0.5 yalign 0.5
 
-                            action [ SetDict(feedback, k, ind), If(feedback.has_key(k), true=NullAction(), false=SetScreenVariable("required_actions", required_actions+1)) ]
+                            action [ SetDict(feedback, k, ind), If(k in feedback, true=NullAction(), false=SetScreenVariable("required_actions", required_actions+1)) ]
 
                             at button_hover
 
@@ -87,6 +87,7 @@ screen feedback_form_screen():
         if required_actions >= 6:
             button:
                 xysize (200, 1080)
+                alt _("Next page")
 
                 idle_background Solid("#559fdd", xysize=(200, 1080))
                 hover_background Solid("#88bbe7", xysize=(200, 1080))
@@ -242,6 +243,7 @@ screen feedback_form_screen():
 
             button:
                 xysize (200, 1080)
+                alt _("Next page")
 
                 idle_background Solid("#559fdd", xysize=(200, 1080))
                 hover_background Solid("#88bbe7", xysize=(200, 1080))
@@ -254,6 +256,7 @@ screen feedback_form_screen():
 
         button:
             xysize (200, 1080)
+            alt _("Previous page")
 
             idle_background Solid("#559fdd", xysize=(200, 1080))
             hover_background Solid("#88bbe7", xysize=(200, 1080))
