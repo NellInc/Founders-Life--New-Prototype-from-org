@@ -149,38 +149,39 @@ init python in telemetry:
         import platform
 
         status = "setup"
-        os = platform.system()
-        resolution = str((renpy.display.get_info().current_w, renpy.display.get_info().current_h))
-        render = renpy.get_renderer_info()["renderer"]
+        # try/finally: every exit, including an urlopen error, clears the status the busy-waits poll.
+        try:
+            os = platform.system()
+            resolution = str((renpy.display.get_info().current_w, renpy.display.get_info().current_h))
+            render = renpy.get_renderer_info()["renderer"]
 
-        if not check_internet():
-            game_id = "placeholder"
+            if not check_internet():
+                game_id = "placeholder"
+                status = ""
+
+                return "No Internet connection."
+
+            payload = {
+                "project_id": project_id,
+                "platform": "placeholder", #os,
+                "display_render": "placeholder", #render,
+                "display_size": "0, 0", #resolution,
+                "multiple_ids": "False" #renpy.store.persistent.multiple_id
+            }
+
+            data = json.dumps(payload)
+
+            r = urllib2.Request(host + project_id, data, { "Content-Type": "application/json" })
+            response = urllib2.urlopen(r)
+
+            # Get the game ID. It will idenitfy the game play
+            game_id = response.read()[1:-1]
+            print(game_id.encode("utf-8"))
+
+            # Now mark it so that we know if a player is playing the game multiple times.
+            renpy.store.persistent.multiple_id = True
+        finally:
             status = ""
-
-            return "No Internet connection."
-
-        payload = {
-            "project_id": project_id,
-            "platform": "placeholder", #os,
-            "display_render": "placeholder", #render,
-            "display_size": "0, 0", #resolution,
-            "multiple_ids": "False" #renpy.store.persistent.multiple_id
-        }
-
-        data = json.dumps(payload)
-
-        r = urllib2.Request(host + project_id, data, { "Content-Type": "application/json" })
-        response = urllib2.urlopen(r)
-
-        # Get the game ID. It will idenitfy the game play
-        game_id = response.read()[1:-1]
-        print(game_id.encode("utf-8"))
-
-        # Now mark it so that we know if a player is playing the game multiple times.
-        renpy.store.persistent.multiple_id = True
-
-        # Reset the status so that other functions can proceed as required.
-        status = ""
 
     def collect():
         global collected_data, status
@@ -194,27 +195,29 @@ init python in telemetry:
 
         # Set the status to mark that we are in an operation
         status = "collecting"
-        week = renpy.store.week
-        print(game_id.encode("utf-8"))
+        try:
+            week = renpy.store.week
+            print(game_id.encode("utf-8"))
 
-        # If for some reason no game_id has been generated, generate one.
-        if game_id == "placeholder":
-            setup()
+            # If for some reason no game_id has been generated, generate one.
+            if game_id == "placeholder":
+                setup()
 
-            # If we are able to connect to internet and get a id, copy all the needed data
-            if game_id != "placeholder":
-                collected_data[game_id] = collected_data["placeholder"]
-                del collected_data["placeholder"]
+                # If we are able to connect to internet and get a id, copy all the needed data
+                if game_id != "placeholder":
+                    collected_data[game_id] = collected_data["placeholder"]
+                    del collected_data["placeholder"]
 
-        collected_data[week] = {
-            "week": week,
-            "energy": renpy.store.energy,
-            "productivity": renpy.store.productivity,
-            "mindfulness": renpy.store.morale,
-            "cashflow": renpy.store.money,
-            "points_earned": renpy.store.founder_score
-        }
-        status = ""
+            collected_data[week] = {
+                "week": week,
+                "energy": renpy.store.energy,
+                "productivity": renpy.store.productivity,
+                "mindfulness": renpy.store.morale,
+                "cashflow": renpy.store.money,
+                "points_earned": renpy.store.founder_score
+            }
+        finally:
+            status = ""
 
     def sync():
         """
@@ -241,27 +244,27 @@ init python in telemetry:
 
         global status
         status = "syncing"
-
-        if not check_internet():
-            return "No Internet Connection"
-
-        for entry, data in available_data.items():
-            data = json.dumps(data)
-
-            try:
-                r = urllib2.Request(url, data, { "Content-Type": "application/json" })
-                response = urllib2.urlopen(r)
-            except Exception as e:
+        try:
+            if not check_internet():
                 return "No Internet Connection"
 
-            # When two choices are placed back to back and player fast clicks + skips through them,
-            # the entry will be removed but it's reference will remain in one of the threads.
-            try:
-                del collected_data[entry]
-            except KeyError:
-                pass
+            for entry, data in available_data.items():
+                data = json.dumps(data)
 
-        status = ""
+                try:
+                    r = urllib2.Request(url, data, { "Content-Type": "application/json" })
+                    response = urllib2.urlopen(r)
+                except Exception as e:
+                    return "No Internet Connection"
+
+                # When two choices are placed back to back and player fast clicks + skips through them,
+                # the entry will be removed but it's reference will remain in one of the threads.
+                try:
+                    del collected_data[entry]
+                except KeyError:
+                    pass
+        finally:
+            status = ""
 
     def check_internet():
         """
@@ -342,15 +345,17 @@ init python in telemetry:
         global status
 
         status = "syncing"
-
-        if not check_internet():
-            return "No Internet Connection"
-
-        data = json.dumps(available_data)
-
         try:
-            r = urllib2.Request(url, data, { "Content-Type": "application/json" })
-            response = urllib2.urlopen(r)
-        except Exception as e:
-            print(str(e))
-            return "No Internet Connection"
+            if not check_internet():
+                return "No Internet Connection"
+
+            data = json.dumps(available_data)
+
+            try:
+                r = urllib2.Request(url, data, { "Content-Type": "application/json" })
+                response = urllib2.urlopen(r)
+            except Exception as e:
+                print(str(e))
+                return "No Internet Connection"
+        finally:
+            status = ""
